@@ -1,0 +1,785 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user account on the Smart Thoonga Nagaram platform, storing primary authentication-related roles, contact information, and preferences. Assumes an external authentication system manages credentials.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity.",
+          "format": "uuid",
+          "items": {
+            "type": "string"
+          }
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address, used for login and notifications.",
+          "format": "email",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The full name of the user.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "phone": {
+          "type": "string",
+          "description": "The user's phone number.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "primaryRole": {
+          "type": "string",
+          "description": "The primary role of the user within the application.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subRole": {
+          "type": "string",
+          "description": "The sub-role of the user, applicable when primaryRole is 'user'. Can be null if not applicable.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fcmToken": {
+          "type": "string",
+          "description": "Firebase Cloud Messaging token for sending push notifications to the user's device.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "languagePreference": {
+          "type": "string",
+          "description": "The user's preferred language for the application interface (e.g., 'en' for English, 'ta' for Tamil).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was last updated.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "fullName",
+        "primaryRole",
+        "fcmToken",
+        "languagePreference",
+        "createdAt"
+      ]
+    },
+    "Report": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Report",
+      "type": "object",
+      "description": "Details about a waste report submitted by a citizen, including its status, location, waste type, and resolution progress.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Report entity.",
+          "format": "uuid",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reporterId": {
+          "type": "string",
+          "description": "Reference to the User who submitted this waste report. (Relationship: User 1:N Report)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "beforeImageUrl": {
+          "type": "string",
+          "description": "URL of the image showing the waste situation before cleanup.",
+          "format": "uri",
+          "items": {
+            "type": "string"
+          }
+        },
+        "afterImageUrl": {
+          "type": "string",
+          "description": "URL of the image showing the area after cleanup, submitted by the worker.",
+          "format": "uri",
+          "items": {
+            "type": "string"
+          }
+        },
+        "location": {
+          "type": "array",
+          "description": "Geographical coordinates of the waste report location as [latitude, longitude].",
+          "items": {
+            "type": "number"
+          }
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "Timestamp indicating when the waste report was submitted.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        },
+        "wasteTypeBadge": {
+          "type": "string",
+          "description": "A preliminary tag or description of the waste type as reported by the citizen.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "The current stage of the waste report's lifecycle (e.g., 'Reported', 'Assigned', 'Resolved').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aiWasteType": {
+          "type": "string",
+          "description": "AI-classified type of waste detected in the 'after' image. Can be null if not yet classified.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isWetWaste": {
+          "type": "boolean",
+          "description": "Flag indicating if the AI classified the waste as 'wet'.",
+          "items": {
+            "type": "boolean"
+          }
+        },
+        "isRiverSide": {
+          "type": "boolean",
+          "description": "Flag indicating if the AI classified the waste as 'river_side'.",
+          "items": {
+            "type": "boolean"
+          }
+        },
+        "creditAwarded": {
+          "type": "number",
+          "description": "The amount of credits awarded to the worker for resolving this report, based on AI multipliers.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "workerId": {
+          "type": "string",
+          "description": "Reference to the Worker who resolved this report. (Relationship: WorkerProfile 1:N Report)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolutionTime": {
+          "type": "string",
+          "description": "Timestamp indicating when the report was marked as 'Resolved'.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        },
+        "urgencyLevel": {
+          "type": "string",
+          "description": "The urgency level selected by the user when submitting the report.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "slaDeadline": {
+          "type": "string",
+          "description": "The calculated Service Level Agreement deadline for resolving the report.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lastUpdatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the report's status or details were last updated.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "reporterId",
+        "beforeImageUrl",
+        "location",
+        "timestamp",
+        "wasteTypeBadge",
+        "status",
+        "urgencyLevel",
+        "slaDeadline"
+      ]
+    },
+    "WorkerProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WorkerProfile",
+      "type": "object",
+      "description": "Stores performance metrics, statistics, and specific data for a worker user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the WorkerProfile entity, typically matching the associated User ID.",
+          "format": "uuid",
+          "items": {
+            "type": "string"
+          }
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the associated User entity for this worker profile. (Relationship: User 1:1 WorkerProfile)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "totalCredits": {
+          "type": "number",
+          "description": "Total credits earned by the worker for resolving waste reports.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "wetWasteCount": {
+          "type": "number",
+          "description": "Count of wet waste reports successfully resolved by the worker.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "riverWasteCount": {
+          "type": "number",
+          "description": "Count of river side waste reports successfully resolved by the worker.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "hazardousCount": {
+          "type": "number",
+          "description": "Count of hazardous waste reports successfully resolved by the worker.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "avgResolutionTime": {
+          "type": "number",
+          "description": "Average time (in minutes or hours) taken by the worker to resolve a report.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "lastUpdatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the worker profile was last updated.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "totalCredits",
+        "wetWasteCount",
+        "riverWasteCount",
+        "hazardousCount",
+        "avgResolutionTime"
+      ]
+    },
+    "ShopkeeperProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ShopkeeperProfile",
+      "type": "object",
+      "description": "Stores specific business information for a shopkeeper user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ShopkeeperProfile entity, typically matching the associated User ID.",
+          "format": "uuid",
+          "items": {
+            "type": "string"
+          }
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the associated User entity for this shopkeeper profile. (Relationship: User 1:1 ShopkeeperProfile)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shopName": {
+          "type": "string",
+          "description": "The name of the shop.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shopAddress": {
+          "type": "string",
+          "description": "The physical address of the shop.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pickupArea": {
+          "type": "string",
+          "description": "The designated area for waste pickup for this shop.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shopType": {
+          "type": "string",
+          "description": "The type or category of business the shop operates.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "greenBusinessBadge": {
+          "type": "boolean",
+          "description": "Flag indicating if the shop has earned a green business badge.",
+          "items": {
+            "type": "boolean"
+          }
+        },
+        "lastUpdatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the shopkeeper profile was last updated.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "shopName",
+        "shopAddress",
+        "pickupArea",
+        "shopType"
+      ]
+    },
+    "Event": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Event",
+      "type": "object",
+      "description": "Represents a community event, drive, or prize competition organized by the Municipality.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Event entity.",
+          "format": "uuid",
+          "items": {
+            "type": "string"
+          }
+        },
+        "organizerId": {
+          "type": "string",
+          "description": "Reference to the Municipality User who created this event. (Relationship: User 1:N Event)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the event.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the event.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "startTime": {
+          "type": "string",
+          "description": "The scheduled start date and time of the event.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        },
+        "endTime": {
+          "type": "string",
+          "description": "The scheduled end date and time of the event.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        },
+        "location": {
+          "type": "string",
+          "description": "A descriptive string for the event's location (e.g., 'Vaigai Riverbank', 'Madurai City Hall').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prizeTitle": {
+          "type": "string",
+          "description": "The title of the prize associated with the event.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prizeDescription": {
+          "type": "string",
+          "description": "A description of the prize offered for the event.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "criteria": {
+          "type": "string",
+          "description": "The criteria or rules for participating in and winning the event prize.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "winnerIds": {
+          "type": "array",
+          "description": "References to User entities who won the prize for this event. (Relationship: User N:N Event)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "eventStatus": {
+          "type": "string",
+          "description": "The current status of the event (e.g., 'Upcoming', 'Active', 'Completed').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the event was created.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the event details were last updated.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "organizerId",
+        "title",
+        "description",
+        "startTime",
+        "endTime",
+        "location",
+        "eventStatus",
+        "createdAt"
+      ]
+    },
+    "PollutionAlert": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PollutionAlert",
+      "type": "object",
+      "description": "Records details of air quality pollution alerts generated by the mobile pollution monitor.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PollutionAlert entity.",
+          "format": "uuid",
+          "items": {
+            "type": "string"
+          }
+        },
+        "location": {
+          "type": "array",
+          "description": "Geographical coordinates of the pollution alert location as [latitude, longitude].",
+          "items": {
+            "type": "number"
+          }
+        },
+        "aqiValue": {
+          "type": "number",
+          "description": "The Air Quality Index (AQI) value recorded at the time of the alert.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "thresholdExceeded": {
+          "type": "number",
+          "description": "The specific AQI threshold that was exceeded to trigger this alert.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "alertTimestamp": {
+          "type": "string",
+          "description": "Timestamp indicating when the pollution alert was generated.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        },
+        "municipalityNotified": {
+          "type": "boolean",
+          "description": "Flag indicating if the municipality has been notified about this pollution alert.",
+          "items": {
+            "type": "boolean"
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the pollution alert.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lastUpdatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the pollution alert was last updated.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "location",
+        "aqiValue",
+        "thresholdExceeded",
+        "alertTimestamp",
+        "municipalityNotified"
+      ]
+    },
+    "NewsItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NewsItem",
+      "type": "object",
+      "description": "Represents a news article, announcement, drive, or policy update published by the Municipality.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the NewsItem entity.",
+          "format": "uuid",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to the Municipality User who published this news item. (Relationship: User 1:N NewsItem)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the news item.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "content": {
+          "type": "string",
+          "description": "The full content or body of the news item.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the news item was published.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the news item (e.g., 'Announcement', 'Drive', 'Policy', 'Community').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional URL of an image associated with the news item.",
+          "format": "uri",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lastUpdatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the news item was last updated.",
+          "format": "date-time",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "title",
+        "content",
+        "publishedAt",
+        "category"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores core user profile information and primary/sub-roles for authorization. Achieves Authorization Independence as 'primaryRole' and 'subRole' are directly within the user's document, allowing rules to verify the requesting user's role efficiently via their own document without external 'get()' calls for resource-specific authorization. Path-based ownership (userId matching request.auth.uid) ensures private user data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user, corresponding to Firebase Authentication UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/workerProfiles/{workerId}",
+        "definition": {
+          "entityName": "WorkerProfile",
+          "schema": {
+            "$ref": "#/backend/entities/WorkerProfile"
+          },
+          "description": "Stores performance metrics and specific data for worker users. 'workerId' will be identical to 'userId' from the User entity. Achieves Authorization Independence via path-based ownership (workerId matching request.auth.uid) and the inclusion of 'userId' within the document for explicit linkage. Allows municipality to read all, workers to update their own.",
+          "params": [
+            {
+              "name": "workerId",
+              "description": "The unique identifier of the worker, corresponding to Firebase Authentication UID and the User ID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/shopkeeperProfiles/{shopkeeperId}",
+        "definition": {
+          "entityName": "ShopkeeperProfile",
+          "schema": {
+            "$ref": "#/backend/entities/ShopkeeperProfile"
+          },
+          "description": "Stores specific business information for shopkeeper users. 'shopkeeperId' will be identical to 'userId' from the User entity. Achieves Authorization Independence via path-based ownership (shopkeeperId matching request.auth.uid) and the inclusion of 'userId' within the document for explicit linkage. Allows shopkeepers to update their own.",
+          "params": [
+            {
+              "name": "shopkeeperId",
+              "description": "The unique identifier of the shopkeeper, corresponding to Firebase Authentication UID and the User ID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/reports/{reportId}",
+        "definition": {
+          "entityName": "Report",
+          "schema": {
+            "$ref": "#/backend/entities/Report"
+          },
+          "description": "A top-level collection for all waste reports submitted by citizens. Achieves Authorization Independence by denormalizing 'reporterId' and 'workerId' directly into each report document, eliminating 'get()' calls for checking report ownership or assignment status in security rules. Supports QAPs by allowing efficient querying for the 'Madurai Makkal Kural Feed' (public/read-all, possibly filtered by status) and specific dashboards (municipality heatmap, worker assignments) without violating security. Includes denormalized 'location' (GeoPoint) for heatmap, 'status' for feed, and 'aiWasteType', 'isWetWaste', 'isRiverSide', 'creditAwarded', 'workerId', 'resolutionTime', 'urgencyLevel', 'slaDeadline' for detailed management.",
+          "params": [
+            {
+              "name": "reportId",
+              "description": "The unique identifier for a waste report."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/events/{eventId}",
+        "definition": {
+          "entityName": "Event",
+          "schema": {
+            "$ref": "#/backend/entities/Event"
+          },
+          "description": "A top-level collection for all community events organized by the Municipality. Achieves Authorization Independence by denormalizing 'organizerId' into each event document, allowing rules to verify that only the organizing municipality user (identified by request.auth.uid and their 'primaryRole') can create or update. Supports QAPs for public viewing and listing on the '/community' page.",
+          "params": [
+            {
+              "name": "eventId",
+              "description": "The unique identifier for a community event."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/pollutionAlerts/{alertId}",
+        "definition": {
+          "entityName": "PollutionAlert",
+          "schema": {
+            "$ref": "#/backend/entities/PollutionAlert"
+          },
+          "description": "A top-level collection for system-generated pollution alerts. Managed by municipality users. Authorization will be based on the requesting user's 'primaryRole' being 'municipality', allowing them to read and update. Supports QAPs by allowing municipality users to list and monitor alerts.",
+          "params": [
+            {
+              "name": "alertId",
+              "description": "The unique identifier for a pollution alert."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/newsItems/{newsItemId}",
+        "definition": {
+          "entityName": "NewsItem",
+          "schema": {
+            "$ref": "#/backend/entities/NewsItem"
+          },
+          "description": "A top-level collection for news, announcements, and policies published by the Municipality. Achieves Authorization Independence by denormalizing 'authorId' into each news item document, allowing rules to verify that only the authoring municipality user (identified by request.auth.uid and their 'primaryRole') can create or update. Supports QAPs for public viewing and listing on the '/news' page.",
+          "params": [
+            {
+              "name": "newsItemId",
+              "description": "The unique identifier for a news item."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure for 'Smart Thoonga Nagaram' is designed around the CORE DESIGN PRINCIPLES to ensure security, scalability, and debuggability.Authorization Independence (CRITICAL): This is primarily achieved through extensive denormalization of authorization context. For Reports, 'reporterId' and 'workerId' are directly embedded within each report document. This means security rules can evaluate 'request.auth.uid == resource.data.reporterId' or 'request.auth.uid == resource.data.workerId' without needing to 'get()' any parent or related user documents, thus avoiding hierarchical dependencies and supporting atomic operations (e.g., a worker marking a report as resolved). Similarly, 'Event' documents embed 'organizerId' and 'NewsItem' documents embed 'authorId'. Authorization for these documents can be determined by checking these denormalized fields against the authenticated user's ID, combined with a simple check for the requesting user's role (e.g., 'primaryRole == 'municipality'') from their own '/users/{uid}' document. This specific 'get()' to the current user's own profile for their role is an acceptable and performant pattern that doesn't create hierarchical resource dependencies.Clarity of Intent & Structural Segregation: Users ('/users/{userId}'): Dedicated to core user profiles, roles ('primaryRole', 'subRole'), and authentication-related data. This path-based ownership ('request.auth.uid == userId') provides clear authorization for personal data. Role-Specific Profiles ('/workerProfiles/{workerId}', '/shopkeeperProfiles/{shopkeeperId}'): These are top-level collections with document IDs matching the user's UID. This segregates role-specific data (e.g., worker performance metrics, shopkeeper business details) into homogeneous collections, simplifying rules by ensuring all documents in these collections share the same security posture (owned by the 'workerId'/'shopkeeperId', readable by municipality). Public/Shared Data ('/reports', '/events', '/newsItems', '/pollutionAlerts'): These are all top-level collections. This segregation is vital for enabling Query-Based Access Patterns (QAPs) and clear security postures.QAPs (Rules are not Filters): The 'Report' collection ('/reports') is a single, flat collection. This structure, along with fields like 'status' and 'location', allows for efficient 'list' operations required by the 'Madurai Makkal Kural Feed' (e.g., query 'reports' where 'status' is 'Reported' or 'Assigned'), the 'AI Waste Heatmap' (query 'reports' by 'location'), and worker assignment lists. Security rules will grant read access to all authenticated users (or public, if desired) for list operations, with write access restricted based on denormalized 'reporterId', 'workerId', or 'municipality' role. 'Events' ('/events') and 'NewsItems' ('/newsItems') are also top-level and public-readable, facilitating 'list' operations for the '/community' and '/news' sections. 'PollutionAlerts' ('/pollutionAlerts') are designed for municipality-specific listing and management.DBAC (No Custom Claims): Roles ('primaryRole', 'subRole') are stored directly in the 'User' document. Authorization rules will rely solely on 'request.auth.uid' to fetch the user's own role for permission checks, aligning with the principle of database-backed access control without custom claims. This also addresses the user's requirement that a user should not be able to register for worker and municipality with the same email, as the 'primaryRole' in their '/users/{userId}' document will be singular and definitive. Backend logic (e.g., Cloud Functions triggered on user creation/update) would enforce the \"admin only\" assignment of 'worker' or 'municipality' primary roles.Invariants & Data Clarity: All entities consistently use explicit fields like 'status', 'createdAt', 'updatedAt', 'ownerId' ('reporterId', 'organizerId', 'authorId'), and enforce predictable schemas. GeoPoint data for 'location' in 'Reports' is explicitly noted for heatmap integration.Connecting Backend with Frontend: To connect the backend (Firestore, Firebase Auth, FCM, Cloud Functions) with the frontend (React app), the following are needed: 1. Firebase SDK Integration: Initialize the Firebase SDK in your React app. 2. Authentication Context: Implement a React Context API for 'AuthContext' to manage user login/logout state, user data (UID, primaryRole, subRole), and Firebase Auth calls. This ensures protected routes and role-based UI rendering. 3. Firestore Data Hooks/Services: Use custom React hooks or service functions to interact with Firestore, enabling real-time data fetching (e.g., 'onSnapshot' for the Makkal Kural Feed) and CRUD operations (e.g., adding reports, updating worker profiles). 4. Cloud Functions Endpoints: For complex operations like AI waste detection, credit multipliers, chatbot queries, or emergency SLA system logic, expose HTTPS callable Cloud Functions. The frontend will call these functions, passing necessary data, and receive the results. 5. FCM Client-side Setup: Integrate Firebase Cloud Messaging to register user devices for push notifications (storing 'fcmToken' in the 'User' document) and handle incoming messages. 6. Google Maps API: Integrate the Google Maps SDK for the heatmap visualization in the Municipality Dashboard. 7. Data Validation: Implement frontend validation to complement Firestore security rules and backend Cloud Function validations, ensuring data integrity at multiple layers."
+  }
+}

@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "madurai-hero",
+      "description": "Meenakshi Amman Temple at dawn, aerial view",
+      "imageUrl": "https://picsum.photos/seed/madurai-hero/1920/1080",
+      "imageHint": "temple gopuram"
+    },
+    {
+      "id": "madurai-temple",
+      "description": "Meenakshi Amman Temple Gopuram",
+      "imageUrl": "https://picsum.photos/seed/madurai1/1200/800",
+      "imageHint": "temple gopuram"
+    },
+    {
+      "id": "madurai-map",
+      "description": "Abstract topographical map of Madurai city",
+      "imageUrl": "https://picsum.photos/seed/madurai-map/1200/800",
+      "imageHint": "city map"
+    },
+    {
+      "id": "waste-before",
+      "description": "Uncollected waste on street side",
+      "imageUrl": "https://picsum.photos/seed/waste1/400/300",
+      "imageHint": "waste street"
+    },
+    {
+      "id": "waste-after",
+      "description": "Cleaned street after collection",
+      "imageUrl": "https://picsum.photos/seed/clean1/400/300",
+      "imageHint": "clean street"
+    },
+    {
+      "id": "worker-avatar",
+      "description": "Municipal worker",
+      "imageUrl": "https://picsum.photos/seed/worker1/100/100",
+      "imageHint": "person worker"
+    }
+  ]
+}
